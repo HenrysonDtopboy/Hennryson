@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="loginpage.css">
+</head>
+<body>
+
+ <div id="main">
+<img src="h-icon.jpg" alt="error occurred" class="avatar-sm">
+        <h2>Login Page</h2>
+        <form action="" id="form">
+            <div class="input-box">
+                <input type="text" id="username" name="username" class="this" required autocomplete="username">
+                <label for="username">username</label>
+            </div>
+
+            <div class="input-box">
+                <input
+                id="email" name="email" class="this" required autocomplete="email">
+                <label for="email">email</label>
+            </div>
+
+            <div class="input-box">
+                <input type="tel" id="phone" name="phone" class="this" required>
+                <label for="phone" class="label">phone </label>
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="password" name="password" class="this" required autocomplete="current-password">
+                <label for="password">password</label>
+            </div>
+
+            <button id="btn" type="submit">Submit</button>
+        </form>
+        <div id="msg"></div>
+        <button class="link" type="submit">sign up</button>
+    </div>
+    
+ <div id="main2">
+     <img src="h-icon.jpg" alt="error occurred" class="avatar-sm">
+        <h2>Sign Up Page</h2>
+        <form action="" id="signupform">
+            <div class="input-box">
+                <input type="text" id="newusername" name="username" class="this" required autocomplete="username">
+                <label for="username">username</label>
+            </div>
+
+            <div class="input-box">
+                <input  id="newemail" name="email" class="this" required autocomplete="email">
+                <label for="email">email</label>
+            </div>
+
+            <div class="input-box">
+                <input type="tel" id="newphone" name="phone" class="this" required>
+                <label for="phone" class="label">phone </label>
+            </div>
+
+            <div class="input-box">
+                <input type="password" id="newpassword" name="password" class="this" required autocomplete="current-password">
+                <label for="password">password</label>
+            </div>
+
+            <button id="signupbtn" type="submit">Submit</button>
+        </form>
+        <div id="signupmsg"></div>
+    </div>  
+  <div class="welcomeuser">
+      <img src="h-icon.jpg" alt="error occurred" class="avatar-pm">
+    <h2>Welcome to henrys0n</h2>
+    <p class="para">Are you <span class="username"></span>?</p>
+    <button class="btn2" id="btn2">Yes, it's me</button>
+  </div>
+
+  <div id="socialpage">
+     <header>
+        <h1>MySocial</h1>
+        <div class="nav">
+            <span id="homeBtn">Home</span>
+            <span id="logoutBtn">Logout</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Left: Profile Card -->
+        <aside class="sidebar">
+            <div class="profile-card">
+                <img src="henryson.png" alt="profile" class="avatar">
+                <h2 id="userid"></h2>
+                <p class="bio">Web dev | Coffee | Building stuff</p>
+                <div class="stats">
+                    <div><b>120</b><span>Posts</span></div>
+                    <div><b>1.2k</b><span>Followers</span></div>
+                    <div><b>340</b><span>Following</span></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Middle: Feed -->
+        <section class="feed">
+            <div class="post-box">
+                <img src="dualpic.png" alt="avatar" class="avatar-sm">
+                <input type="text" id="postInput" placeholder="What's on your mind?">
+                <button id="postBtn">Post</button>
+            </div>
+
+            <div id="posts">
+                <div class="post">
+                    <div class="post-header">
+                        <img src="superikenna.png" class="avatar-sm">
+                        <div>
+                            <b>Sarah</b>
+                            <p>2 hours ago</p>
+                        </div>
+                    </div>
+                    <p class="post-text">Just finished my first project with clamp() in CSS. Feels good! 🔥</p>
+                    <div class="post-actions">
+                        <button>❤️ 24 Likes</button>
+                        <button>💬 Comment</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right: Suggestions -->
+        <aside class="suggestions">
+            <h3>People to follow</h3>
+            <div class="suggested-user">
+                <img src="dualpic.png" class="avatar-sm">
+                <span>Alex Dev</span>
+                <button>Follow</button>
+            </div>
+        </aside>
+    </main>
+    <footer>
+        <p class="text-op" data-tooltip="This page was created by henryson">&lt;&lt; &copy; HS studios &gt;&gt;</p>
+    </footer>
+  </div>
+<script src="loginpage.js" type="module"></script>
+</body>
+</html>

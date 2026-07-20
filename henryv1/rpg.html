@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+</head>
+<style>
+    body{
+    background-color: darkslategray;
+    height: 100vh;
+    width: 100vw;
+    box-sizing: border-box;
+    color: #eee;
+  font-family: Arial, sans-serif;
+ display: flex;
+  justify-content: center;
+  align-items: center;
+  margin :0;
+  /*overflow: hidden;*/
+}
+.main,.opendiv{
+    background: #16213e;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #0f3460;
+  max-width: 600px;
+  width: 90%;
+  text-align: center;
+  overflow: hidden;
+    margin : 0.5rem 0;
+}
+.openh1,.openh3{
+  color: greenyellow;
+}
+.bothside{
+     display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 30px 0;
+  gap: 20px;
+}
+h2{
+  font-size: 1.2rem;
+}
+.wolfside{
+  margin: 10px 0;
+  color: #e94560;
+}
+.monsterside{
+  margin: 10px 0;
+  color: #e94490;
+}
+.hpbar{
+  width: 120px;
+  height: 20px;
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 10px auto;
+  border: 2px solid #0f3460;
+}
+.hpbar div{
+  height: 100%;
+  background: #4caf50;
+  transition: width 0.3s;
+}
+.log{
+   background: #0f3460;
+  padding: 15px;
+  border-radius: 8px;
+  min-height: 50px;
+  margin: 20px 0;
+  text-align: left;
+}
+#imge,#imge1{ width: 125px;
+height: 125px; 
+object-fit: contain;
+border: 2px solid #444;
+border-radius: 50px;
+}
+.buttons button,#openbtn {
+  background: #e94560;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  margin: 5px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.buttons button:hover:not(:disabled) {
+  background: #ff6b81;
+  transform: scale(1.05);
+}
+
+.buttons button:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+</style>
+<body>
+    <div class="opendiv">
+        <h1 class="openh1">welcome to Wolfman adventures</h1>
+        <h3 class="openh3">click the button below to play</h3>
+        <button id="openbtn">play</button>
+    </div>
+    <div class="main">
+    <h1>wolfman's adventure</h1>
+    <div class="bothside">
+    <div class="wolfside">
+        <div id="imge1"></div>
+ <div class="hpbar"><div id="wolfHpBar"></div>
+</div>
+    <h2>Name:<span id="wolfman_name"></span></h2>
+    <div>hp:<span id="wolfman_hp"></span>
+      </div>
+    <p>attack:<span id="wolfman_attack"></span></p>
+    <p>mana:<span id="wolfman_mana">10</span></p>
+    </div>
+    <div class="monsterside">
+         <div id="imge"></div>
+ <div class="hpbar"> <div id="enemyHpBar"></div>
+</div>
+ <h2>Name:<span id="enemy_name"></span>
+ </h2>
+ <div>hp:<span id="enemy_hp"></span>
+ </div>
+ <p>attack:<span id="enemy_attack"></span></p>
+ <p>mana:<span id="enemy_mana"></span></p>  
+    </div>
+        </div>
+<div id="log" class="log">
+    a <span class="curenemy"></span> have appeared, click to attack
+</div>
+ <div class="buttons">
+    <button id="attackBtn">⚔️ Attack</button>
+    <button id="healBtn">🧪 Heal</button>
+    <button id="nextBtn" disabled>➡️ Next Monster</button>
+    <!--<button ></button>-->
+  </div>
+     </div>
+     
+</body>
+<script>
+    let wolfman = {
+  name: "fen",
+  hp: 100,
+  maxHp: 100,
+  atk: 20 ,
+ img:'images/Wolfman.png'
+};
+
+let monsters = [
+  {name: "Goblin", hp: 40, maxHp: 40, atk: 8, mana:50, img:'images/goblin.jpg'},
+  {name: "Skeleton", hp: 60, maxHp: 60, atk: 12, mana:150, img:'images/skeleton.jpg'},
+  {name: "Werewolf", hp: 90, maxHp: 90, atk: 18, mana:290, img:'images/werewolf.jpg'},
+  {name: "Vampire Lord", hp: 120, maxHp: 120, atk: 25, mana:500, img:'/images/vampirelord.jpg'}
+];
+let currentmonster= 0;
+let enemy={...monsters[currentmonster]};
+let healcount = 0;
+let maxpotion = 3;
+// time to use query selector👎👎
+const wolfman_name = document.querySelector('#wolfman_name');
+wolfman_name.textContent=wolfman.name;
+wolfman_name.style.letterSpacing='4px';
+wolfman_name.style.textTransform='uppercase';
+//enemy image 
+const enemyContainer = document.querySelector('#imge');
+const imgEl = document.createElement('img');
+    imgEl.id = 'imge';
+    imgEl.src = enemy.img;
+    imgEl.alt = 'enemy';
+    enemyContainer.appendChild(imgEl);
+    //Wolfman image
+    const wolfmanContainrr = document.querySelector('#imge1');
+    const imgwl = document.createElement('img');
+    imgwl.id = 'imge1';
+    imgwl.src = wolfman.img;
+    imgwl.alt = 'wolfman';
+    wolfmanContainrr.appendChild(imgwl);
+const wolfman_hp = document.querySelector('#wolfman_hp');
+wolfman_hp.textContent=wolfman.hp;
+const wolfman_attack= document.querySelector('#wolfman_attack').textContent=wolfman.atk;
+const wolfman_mana = document.querySelector('#wolfman_mana');
+//enemies query selector
+const enemy_name = document.querySelector('#enemy_name');
+enemy_name.textContent=enemy.name;
+enemy_name.style.letterSpacing='1px';
+enemy_name.style.textTransform='uppercase';
+const enemy_hp = document.querySelector('#enemy_hp');
+/*enemy_hp.textContent=enemy.hp;*/
+const enemy_attack= document.querySelector('#enemy_attack');
+enemy_attack.textContent=enemy.atk;
+const enemy_mana = document.querySelector('#enemy_mana');
+enemy_mana.textContent=enemy.mana;
+//main code
+const wolfman_hpbar = document.querySelector('#wolfHpBar');
+const enemy_hpbar = document.querySelector('#enemyHpBar');
+function updateUI() {
+  wolfman_hp.textContent= Math.max(0,wolfman.hp);
+  enemy_hp.textContent= Math.max(0,enemy.hp);
+   wolfman_hpbar.style.width = (wolfman.hp / wolfman.maxHp * 100) + '%';
+  enemy_hpbar.style.width = (enemy.hp / enemy.maxHp * 100) + '%';
+    wolfman_hpbar.style.background = wolfman.hp < 30? '#f44336' : '#4caf50';
+  enemy_hpbar.style.background = enemy.hp < 15? '#f44336' : '#4caf50';
+  healBtn.textContent= `Heal[${maxpotion - healcount}]`;
+  enemy_mana.textContent=enemy.mana;
+}
+const curenemy = document.querySelector('.curenemy').textContent=enemy.name;
+const attackBtn = document.getElementById('attackBtn');
+const healBtn = document.getElementById('healBtn');
+const nextBtn = document.getElementById('nextBtn');
+const logmsg = document.querySelector('#log');
+function log(message){
+  logmsg.textContent= message;
+}
+function wolfmanTurn() {
+  let damage = Math.floor(Math.random() * wolfman.atk) + 5;
+  log(`${wolfman.name} slashes ${enemy.name} for ${damage} damage!`);
+if (wolfman.hp <= 50) {
+  damage += 15;
+  damage = Math.max(1,damage);
+  log(`wolfman is enraged hits ${damage} damage`);
+}
+  enemy.hp -= damage;
+ if (enemy.hp <= 0) {
+    log(`${enemy.name} defeated! Click Next Monster.`);
+    attackBtn.disabled = true;
+    healBtn.disabled = true;
+    nextBtn.disabled = false;
+    if (currentmonster  === monsters.length - 1) {
+      log("🎉 You cleared all monsters! Wolfman is victorious!");
+      nextBtn.disabled = true;
+    }
+    return;
+  }
+ setTimeout(enemyTurn, 800); 
+ // enemy attacks after delayies
+  updateUI();
+}
+function enemyTurn() {
+  let manaUsage = 20;
+  let damage = Math.floor(Math.random()*enemy.atk)+3;
+  if (enemy.mana >= manaUsage) {
+    enemy.mana -= manaUsage;
+  } else {
+    damage -= 5;
+    damage = Math.max(1, damage);
+    log(`${enemy.name} have used all they mana and is tired.`);
+    enemy.mana = 0;
+  }
+  if (Math.random() < 0.2) {
+  damage = 0;
+  log("Missed!");
+}
+  wolfman.hp -= damage;
+  log(`${enemy.name} hits for ${damage} damage`);
+if (wolfman.hp <= 0) {
+    log("💀 Wolfman has fallen... Refresh to restart.");
+    attackBtn.disabled = true;
+    healBtn.disabled = true;
+  }
+updateUI();
+}
+function heal() {
+  if (healcount >= maxpotion) {
+    healBtn.disabled=true;
+    log('you have used all your potion');
+    return;
+  }
+  if (wolfman.hp >= wolfman.maxHp) {
+    log("HP already full!");
+    return;
+  }
+   let healAmount = 25;
+  wolfman.hp = Math.min(wolfman.maxHp, wolfman.hp + healAmount);
+  healcount++;
+  log(`${wolfman.name} uses a health potion! +${healAmount} HP`);
+if (healcount >= maxpotion) {
+  healBtn.disabled=true;
+}
+  setTimeout(enemyTurn, 800); 
+  // enemy gets a free hit
+  updateUI();
+}
+/*if (maxpotion===healcount) {
+  healBtn.addEventListener('click',=>{
+    log('you have used it all')
+    return;
+  });
+}*/
+function nextMonster() {
+  currentmonster++;
+  if (currentmonster < monsters.length) {
+    enemy = {...monsters[currentmonster]};
+   enemy_name.textContent=enemy.name;
+    enemy_hp.textContent = enemy.hp; enemy_mana.textContent=enemy.mana;
+    enemy_attack.textContent=enemy.atk;
+    imgEl.src=enemy.img;
+    attackBtn.disabled = false;
+    healBtn.disabled = healcount >= maxpotion;
+    nextBtn.disabled = true;
+    log(`A wild ${enemy.name} appears!`);
+    updateUI();
+  }
+}
+// addevent listener 
+attackBtn.addEventListener('click', wolfmanTurn);
+healBtn.addEventListener('click',/*()=>{}*/heal);
+nextBtn.addEventListener('click', nextMonster);
+updateUI();
+//opening page
+const mainpage = document.querySelector('.main');
+const openpage = document.querySelector('.opendiv');
+mainpage.style.display = 'none';
+const openbtn = document.querySelector('#openbtn');
+openbtn.addEventListener('click', ()=>{
+  mainpage.style.display = 'block';
+openpage.style.display = 'none';
+});
+</script>
+</html>

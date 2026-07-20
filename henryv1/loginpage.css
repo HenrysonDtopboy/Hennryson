@@ -1,0 +1,164 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: darkslategray;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: system-ui, sans-serif;
+}
+
+#main,#main2{
+    background-color: lightslategray;
+    box-shadow: 0 8px 25px rgba(47, 79, 79, 0.5);
+    padding:2rem 1rem;
+    width: 20rem;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+#main2{
+    background: green;
+}
+
+h2{ padding: 1rem; }
+#form,#signupform{
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+}
+.link{
+    font-weight: bolder;
+     background: lightslategray;
+     color: purple;
+     border: none;
+     font-size: 1.2rem;
+}
+.this{ width: 100%; height: 2.5rem; padding: 0 10px; }
+.input-box { position: relative; width: 100%; }
+.input-box input { width: 100%; padding: 12px; font-size: 16px; border: none; border-radius: 8px; outline: none; }
+.input-box label {
+    position: absolute; left: 12px; top: 12px; color: gray; transition: 0.2s ease all;
+    pointer-events: none; background: transparent;
+}
+.input-box input:focus ~ label,.input-box input:valid ~ label {
+    top: -8px; left: 8px; font-size: 12px; color: blue; background: white; padding: 0 4px;
+}
+#btn,#signupbtn{
+    background: dimgray; color: white; width: 100%;
+    font-size: 1.2rem; padding: 10px; border: none;
+    border-radius: 10px; cursor: pointer;
+}
+.btn2{
+    margin: 1.2rem;
+}
+#msg{ margin-top: 10px; font-weight: bold; }
+
+.welcomeuser{
+  display: none; /* FIX: was flex + none */
+  position: fixed; top: 0; left:0; width: 100%; height: 100%;
+  background: linear-gradient(135deg, #667eea 0%,#764ba2 100%);
+  color: white; z-index: 9999;
+  flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; opacity: 0; transition: opacity 0.4s ease; pointer-events: none;
+}
+.welcomeuser.show{ display: flex; opacity: 1; pointer-events: all; }
+.welcomeuser h2{ font-size: 2.5rem; margin-bottom: 20px; animation: pop 0.5s ease; }
+.welcomeuser.para{ font-size: 1.5rem; margin-bottom: 20px; opacity: 0.9; }
+.welcomeuser.btn2{
+  padding: 12px 24px; font-size: 1rem; border: none; border-radius: 8px;
+  background-color: white; color: #667eea; font-weight: bold; cursor: pointer;
+  transition: transform 0.2s;
+}
+.welcomeuser.btn2:hover{ transform: scale(1.05); }
+@keyframes pop { 0%{transform: scale(0.8);opacity: 0;} 100%{transform: scale(1);opacity:1;} }
+
+#socialpage{ display: none; width: 100%; min-height: 100vh; background: linear-gradient(135deg, #667eea 0%,#764ba2 100%); }
+header { background: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; }
+header h1 { color: #667eea; }
+/*.nav{ display: flex; gap: 1rem; }
+.nav span { padding: 8px 16px; cursor: pointer; color: #764ba2; border: 1px solid #764ba2;
+    background: whitesmoke; border-radius: 50px; text-align: center; }*/
+
+.container { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 1.5rem; max-width: 1200px; margin: 1.5rem auto; padding: 0 1rem; }
+.profile-card,.post-box,.post,.suggestions { background: white; border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.avatar { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; display: block; }
+.avatar-sm { width: 40px; height: 40px; border-radius: 50%; }
+.avatar-pm{
+    width: 80px; height: 80px; border-radius: 50%;
+}
+.bio { color: gray; text-align: center; font-size: 0.9rem; margin-bottom: 1rem; }
+.stats { display: flex; justify-content: space-around; text-align: center; }
+.stats span { display: block; font-size: 0.8rem; color: gray; }
+.post-box { display: flex; gap: 0.8rem; align-items: center; margin-bottom: 1.5rem; }
+.post-box input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 20px; outline: none; }
+.post-box button,.btn2 { padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 20px; cursor: pointer; }
+.post { margin-bottom: 1.5rem; }
+.post-header { display: flex; gap: 0.8rem; align-items: center; margin-bottom: 0.8rem; }
+.post-header p { font-size: 0.8rem; color: gray; }
+.post-text { margin-bottom: 1rem; }
+.post-actions button { background: none; border: none; margin-right: 1rem; cursor: pointer; color: gray; }
+.suggested-user { display: flex; align-items: center; gap: 0.8rem; margin-top: 1rem; }
+.suggested-user button { margin-left: auto; padding: 5px 12px; background: #667eea; color: white; border: none; border-radius: 16px; cursor: pointer; }
+ .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropbtn {
+      background-color: #3498db;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      right: 0%;
+      left: -70%;
+      background-color: white;
+      text-align: center;
+      min-width: 80px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 1000;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .dropdown-content a {
+      color: black;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f1f1f1;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown:hover .dropbtn {
+      background-color: #2980b9;
+    }
+@media (max-width: 900px) {
+   .container { grid-template-columns: 1fr; }
+   .sidebar,.suggestions { display: none; }
+}
